@@ -287,6 +287,12 @@ $$P = (m^2 - n^2) + 2mn + (m^2 + n^2) = 2m^2 + 2mn = 2m(m + n)$$
 - $P = 2 \cdot 2 \cdot (2 + 1) = 12$
 - Triplet: $(3, 4, 5)$ with $3 + 4 + 5 = 12$ ✓
 
+**Always even**: $2m(m + n)$ is even, and scaling keeps it even, so no whole-number right triangle has an odd perimeter.
+
+**Counting by perimeter** ([[project-euler-p039]]): Every triplet is a scaled primitive one, so the number of triplets with perimeter $P$ is the number of primitive triplets whose perimeter divides $P$.
+- $P = 120$ is divisible by the primitive perimeters 12, 30, and 40, giving 3 triplets
+- $P = 840$ has 8, the most for any $P \leq 1000$
+
 ## Connection to Other Mathematics
 
 ### Complex Numbers
@@ -402,7 +408,22 @@ for m in 2..=(S as f64).sqrt() as u32 {
 }
 ```
 
+**Approach 3 - Solve for b** ([[project-euler-p039]]):
+
+Substituting $c = S - a - b$ into $a^2 + b^2 = c^2$ gives $b = \frac{S(S - 2a)}{2(S - a)}$, so only $a$ needs a loop:
+```rust
+for a in 1..S / 3 {
+    let top = S * (S - 2 * a);
+    let bottom = 2 * (S - a);
+    if top % bottom == 0 && a < top / bottom {
+        let b = top / bottom;
+        return Some((a, b, S - a - b));
+    }
+}
+```
+
 **Comparison**:
+- Solve for b: Simple, $O(S)$, finds every triplet if you collect instead of returning
 - Brute force: Simple, $O(S^2)$, works for small $S$
 - Euclid: More complex, $O(\sqrt{S}^2) = O(S)$, better for large $S$
 
@@ -481,6 +502,8 @@ for m in 2..=(S as f64).sqrt() as u32 {
 ### Implementations
 - [[project-euler-p009]] - Finding triplet with sum = 1000
 - `project_euler/src/problems/p009.rs` - Rust implementation
+- [[project-euler-p039]] - Perimeter up to 1000 with the most triplets
+- `project_euler/src/problems/p039.rs` - Rust implementation
 
 ### Related Concepts
 - [[number-theory-basics]] - Fundamental number theory
@@ -500,5 +523,5 @@ for m in 2..=(S as f64).sqrt() as u32 {
 ---
 
 **Created**: January 29, 2026  
-**Last Updated**: January 29, 2026  
+**Last Updated**: December 23, 2026  
 **Status**: Complete ✓

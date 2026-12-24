@@ -2,7 +2,7 @@
 //!
 //! Test correct answers for implemented problems.
 
-use project_euler::problems::{p001, p006, p007, p008, p009, p010, p011, p012, p013, p015, p016, p017, p018, p019, p020, p021, p022, p023, p024, p025, p026, p027, p031, p032, p033, p034, p035, p036, p037, p038, p067};
+use project_euler::problems::{p001, p006, p007, p008, p009, p010, p011, p012, p013, p015, p016, p017, p018, p019, p020, p021, p022, p023, p024, p025, p026, p027, p031, p032, p033, p034, p035, p036, p037, p038, p039, p067};
 
 #[test]
 fn test_problem_001() {
@@ -358,6 +358,17 @@ fn test_problem_038_examples() {
     // From problem statement: 192 with (1,2,3) and 9 with (1,2,3,4,5)
     assert_eq!(p038::pandigital_multiple(192), Some(192384576));
     assert_eq!(p038::pandigital_multiple(9), Some(918273645));
+}
+
+#[test]
+fn test_problem_039() {
+    assert_eq!(p039::solve(), 840);
+}
+
+#[test]
+fn test_problem_039_example() {
+    // From problem statement: exactly three solutions for p = 120
+    assert_eq!(p039::right_triangles(120).len(), 3);
 }
 
 #[test]

@@ -594,7 +594,7 @@ For $n = 1000$, brute force is perfectly acceptable.
 - [[constrained-search]] - Optimization technique
 
 ### Related Problems
-- Project Euler #39 - Integer right triangles
+- [[project-euler-p039]] - Integer right triangles
 - Project Euler #75 - Singular integer right triangles
 
 ## Tags
