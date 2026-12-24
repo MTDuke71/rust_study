@@ -162,6 +162,14 @@ fn count_accepted(&self, workflow_name: &str, ranges: PartRange) -> u64 {
 - **Key insight**: Same digit-bound technique as power problems, with factorial replacing exponentiation
 - **Link**: [[project-euler-p034]] | `project_euler/src/problems/p034.rs`
 
+### **Project Euler P38**: Pandigital Multiples - Digit Counts Plus a Known Answer
+- **What**: Find the largest 1–9 pandigital made by joining x × 1, x × 2, ..., x × n (n > 1)
+- **How it uses combinatorics**:
+  - Beating the given example 918273645 forces x to start with 9
+  - The digit counts of the products must add up to 9, which only a 4-digit x with n = 2 can do
+- **Key insight**: A known answer is a lower bound; search down from the top and the first hit is the maximum
+- **Link**: [[project-euler-p038]] | `project_euler/src/problems/p038.rs`
+
 ### **Future AoC**: Subset Selection Problems
 - **What**: Choose $r$ items from $n$ candidates
 - **How it uses combinatorics**: Combination formula $\binom{n}{r}$
@@ -323,7 +331,7 @@ Combinatorics: Product of range sizes → instant
 *Tags: #mathematics #combinatorics #discrete-math #counting #product-rule #permutations #combinations #aoc2023 #day19*
 
 *Created*: 2026-01-19
-*Last Updated*: 2026-02-26
-*Implementations*: 4 (AoC 2023 Day 19, Project Euler P15, Project Euler P24, Project Euler P32)
+*Last Updated*: 2026-12-23
+*Implementations*: 6 (AoC 2023 Day 19, Project Euler P15, P24, P32, P34, P38)
 
-*Links: [[zettel-index]] | [[math-foundations/README]] | [[set-theory-fundamentals]] | [[constraint-propagation]] | [[workflow-pattern-matching]] | [[dynamic-programming-theory]] | [[project-euler-p015]] | [[project-euler-p024]] | [[project-euler-p032]]*
+*Links: [[zettel-index]] | [[math-foundations/README]] | [[set-theory-fundamentals]] | [[constraint-propagation]] | [[workflow-pattern-matching]] | [[dynamic-programming-theory]] | [[project-euler-p015]] | [[project-euler-p024]] | [[project-euler-p032]] | [[project-euler-p034]] | [[project-euler-p038]]*

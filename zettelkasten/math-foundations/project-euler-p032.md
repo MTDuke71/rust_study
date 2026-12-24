@@ -138,7 +138,7 @@ extensions like Problem 38 (concatenation pandigitals).
 
 ## Related Problems
 
-- **Problem 38** (Pandigital Multiples) — concatenated pandigital products
+- **Problem 38** ([[project-euler-p038]], Pandigital Multiples) — concatenated pandigital products
 - **Problem 41** (Pandigital Primes) — largest n-digit pandigital prime
 - **Problem 43** (Sub-string Divisibility) — pandigital with divisibility constraints
 - **Problem 52** (Permuted Multiples) — same digits across multiples

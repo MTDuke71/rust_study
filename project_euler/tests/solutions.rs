@@ -2,7 +2,7 @@
 //!
 //! Test correct answers for implemented problems.
 
-use project_euler::problems::{p001, p006, p007, p008, p009, p010, p011, p012, p013, p015, p016, p017, p018, p019, p020, p021, p022, p023, p024, p025, p026, p027, p031, p032, p033, p034, p035, p036, p037, p067};
+use project_euler::problems::{p001, p006, p007, p008, p009, p010, p011, p012, p013, p015, p016, p017, p018, p019, p020, p021, p022, p023, p024, p025, p026, p027, p031, p032, p033, p034, p035, p036, p037, p038, p067};
 
 #[test]
 fn test_problem_001() {
@@ -285,7 +285,7 @@ fn test_problem_032() {
 #[test]
 fn test_problem_032_example() {
     // From problem statement: 39 × 186 = 7254 is pandigital 1–9
-    assert!(p032::is_pandigital_1_9(&[39, 186, 7254]));
+    assert!(project_euler::utils::digits::is_pandigital_1_9(&[39, 186, 7254]));
 }
 
 #[test]
@@ -346,6 +346,18 @@ fn test_problem_037_example() {
     // From problem statement: 3797 is truncatable in both directions
     assert!(p037::is_left_truncatable(3797));
     assert!(p037::is_right_truncatable(3797));
+}
+
+#[test]
+fn test_problem_038() {
+    assert_eq!(p038::solve(), 932718654);
+}
+
+#[test]
+fn test_problem_038_examples() {
+    // From problem statement: 192 with (1,2,3) and 9 with (1,2,3,4,5)
+    assert_eq!(p038::pandigital_multiple(192), Some(192384576));
+    assert_eq!(p038::pandigital_multiple(9), Some(918273645));
 }
 
 #[test]
