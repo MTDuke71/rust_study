@@ -2,7 +2,7 @@
 //!
 //! Test correct answers for implemented problems.
 
-use project_euler::problems::{p001, p006, p007, p008, p009, p010, p011, p012, p013, p015, p016, p017, p018, p019, p020, p021, p022, p023, p024, p025, p026, p027, p031, p032, p033, p034, p035, p036, p067};
+use project_euler::problems::{p001, p006, p007, p008, p009, p010, p011, p012, p013, p015, p016, p017, p018, p019, p020, p021, p022, p023, p024, p025, p026, p027, p031, p032, p033, p034, p035, p036, p037, p067};
 
 #[test]
 fn test_problem_001() {
@@ -334,6 +334,18 @@ fn test_problem_036_example() {
     // From problem statement: 585 = 1001001001 binary, palindromic in both bases
     assert!(p036::is_decimal_palindrome(585));
     assert!(p036::is_binary_palindrome(585));
+}
+
+#[test]
+fn test_problem_037() {
+    assert_eq!(p037::solve(), 748317);
+}
+
+#[test]
+fn test_problem_037_example() {
+    // From problem statement: 3797 is truncatable in both directions
+    assert!(p037::is_left_truncatable(3797));
+    assert!(p037::is_right_truncatable(3797));
 }
 
 #[test]

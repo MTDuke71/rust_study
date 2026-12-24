@@ -213,6 +213,7 @@ Primality is load-bearing for nearly every early Euler problem:
 - **P7** — 10,001st prime: generate primes via [[sieve-of-eratosthenes]]; primality is baked into the sieve.
 - **P10** — Sum of primes below 2M: again sieve territory; individual `is_prime` calls would be slower.
 - **P27** — Quadratic primes: `is_prime` called inside a search over coefficients; Level 1 trial division is fine.
+- **P37** — Truncatable primes ([[project-euler-p037]]): growing candidates digit by digit means testing only 332 of them, some 9 digits long. Too few and too large for a sieve.
 - **P41** — Pandigital primes: Level 1 trial division on permutations.
 - **P50** — Consecutive prime sum: sieve for generation, individual `is_prime` for partial sums.
 
@@ -266,7 +267,7 @@ If you're going to test 1000 values, a sieve is overkill (and may not even fit t
   - [[prime-factorization]] — Decomposition into prime factors (after a primality-negative, the next question)
   - [[sieve-of-eratosthenes]] — Bulk generation (alternate strategy when you need *every* prime up to N)
   - [[mersenne-primes-fast-arithmetic]] — Special-case primality for $2^p - 1$
-- **Applications**: [[project-euler-p003]], [[project-euler-p007]], [[project-euler-p010]]
+- **Applications**: [[project-euler-p003]], [[project-euler-p007]], [[project-euler-p010]], [[project-euler-p037]]
 - **AoC**: [advent_of_code/aoc2017 Day 23](../../advent_of_code/aoc2017/src/solver/day23.rs) — first appearance of primality in the AoC 2017 track
 
 ---
@@ -285,5 +286,5 @@ If you're going to test 1000 values, a sieve is overkill (and may not even fit t
 *Tags:* #primality #number-theory #primes #trial-division #miller-rabin #fermat #algorithms #mathematics
 
 *Created*: 2026-04-23
-*Last Updated*: 2026-04-23
+*Last Updated*: 2026-12-23
 *Implementations*: AoC 2017 Day 23 (Level 1 trial division)
